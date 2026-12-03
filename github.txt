@@ -1,0 +1,18 @@
+Github and work with it in studio 
+Github - remote cloud for repositories
+repository - part of a project, that has the author's work (does not contain
+ results, public libraries etc)
+ step 1  - making an account with Github github.com
+ step 2 - making a repository and it's publication 
+ (in the studio)
+ - opening the project (folder)
+ -opening panel Sorce Control
+ - if theres no gip app - theres a link for download
+ - adjusting git-environment:
+  = open the terminal (in the studio press Ctrl-₴)
+  coppying and pasting commands
+git config --global user.name "Your Name"
+git config --global user.email "youremail@example.com"
+ press enter
+
+ - pressing the button publishes to github
