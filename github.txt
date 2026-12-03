@@ -36,3 +36,11 @@ Getting a project from a repository (cloning)
  - choose your repository from the list and 
    where it is saved
 - starting process
+
+
+
+synching projects:
+
+ - starting Studio, opening project
+ - open Sorce Control
+ - find arrow Pull -> press it.
