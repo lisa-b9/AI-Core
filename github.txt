@@ -28,3 +28,9 @@ saving changes:
    - e.g. topic of the lesson or HW
  - choose commit & push 
 
+
+Getting a project from a repository (cloning)
+ - start the Studio, choose sign in through Github
+ choose on the first screen 
+   'Clone' (Clone)
+   
