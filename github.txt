@@ -38,9 +38,13 @@ Getting a project from a repository (cloning)
 - starting process
 
 
-
 synching projects:
 
  - starting Studio, opening project
  - open Sorce Control
  - find arrow Pull -> press it.
+
+
+
+
+(Commit) - archive of changes, inserted after previous commit. 
