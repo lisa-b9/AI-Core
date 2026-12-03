@@ -35,4 +35,4 @@ Getting a project from a repository (cloning)
    'Clone' (Clone)
  - choose your repository from the list and 
    where it is saved
- - starting the process
+- starting process
