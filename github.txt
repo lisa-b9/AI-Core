@@ -31,6 +31,8 @@ saving changes:
 
 Getting a project from a repository (cloning)
  - start the Studio, choose sign in through Github
- choose on the first screen 
+ - choose on the first screen 
    'Clone' (Clone)
-   
+ - choose your repository from the list and 
+   where it is saved
+ - starting the process
