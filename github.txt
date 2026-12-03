@@ -16,3 +16,15 @@ git config --global user.email "youremail@example.com"
  press enter
 
  - pressing the button publishes to github
+
+
+
+-----------
+Work with gethub:
+saving changes:
+ - saving all files (Ctrl-K - S)
+ - open panel Sorce Control
+ - enter a message for saving (must-do)
+   - e.g. topic of the lesson or HW
+ - choose commit & push 
+
