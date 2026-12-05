@@ -26,7 +26,102 @@ Different parts of patterns:
 each part has its own function.
 
 Collection of patterns:
+
+----------
 RTF - Role task format 
+-------------
 Role - description of the position that Ai 
-has to work from.
+has to work from. eg - 'You are a Year 10 Maths Teacher'
+etc.
+
+Task - the task Ai has to do / the action.
+Has a command word / imperetive - 'Make' 'Create'
+ 'Come up with'.
+
+Format - expected form of the outcome answer, eg. :
+'in a txt form',' full html code' 'png image'
+
+
+Example : 
+'You are a lecturer of programming in an IT academy'
+
+'Make three tests with four different possible answers
+with prompt engeneering for beginer students'
+
+'In form of questions- with correct answers marked.
+
+
+---------
+TAG: Task - Action - Goal
+Task - the task Ai has to do / the action.
+Has a command word / imperetive - 'Make' 'Create'
+ 'Come up with'.
+
+Action - description of whos prespective it is from 
+' act as a manager HR '
+
+Goal - expected results
+'increase performance outcome from 6 to 7.5'
+------------------
+BAB - Begining - After - Bridge
+Begining - describing the current state of the problem
+'we currently have no performance estimates'
+
+After - expected state of the solved problem
+'we strive to be in the top 10 in terms of work 
+efficiency' 
+
+Bridge - request to move from the original state to 
+the finale state
+'develope a phrased plan including interim assessments'
+
+-------------------
+
+CARE: Context Action Result Example
+Context of the environment - description of
+ the environment
+' we are launching a new clothing line'
+Action - 
+'you can help us create an advertising campaign'
+Results - expected results - 
+' our expected result is to increase awerness and sales'
+Example - an example reference a model from which 
+one can take an example. 
+'the 'so-and-so' campaign has shown good effectivness
+ in this task'
+
+
+ ----------------
+
+RISE Role Input steps expectation
+
+role -
+' imagine you are a strategy content manager'
+
+input -  data that was collected for analysis 
+' collected data about the whole audience'
+
+steps - steps/ways to solve the problem 
+'Provide a Step by Step content strategy plan
+ identifying key topicsbased on our audience
+  insights, creating an editorial calendar, 
+  and drafting engaging content that aligne
+   with our brand message.'
+
+Expectations - results that we want to archive
+' goal - increase by 40% views on our blog' 
+
+------------------------
+
+GENERAL TIPS FOR PROMPTS:
+
+- the problem/goal - needs to be one. Better
+ one for two promptsthen two for one. Prompt becames 
+ big not through a lot of problems but through one
+ detailised problem.
+
+- examples are better than description. AI adapts better 
+to specifics than it figures them out from text.
+IF you have fragments or previous succesful results, 
+you can attach them as a sample.
 
