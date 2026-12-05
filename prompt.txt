@@ -1,0 +1,32 @@
+Interactions with AI. Engeneering promts.
+Prompt - a message, that plays the role of a command
+that is used for AI to make a certian function.
+
+Human language - abstract. Abstract - is groups of
+terms, that join together to make different variations 
+of different things. Example, word 'Key', as well as a
+lot of other things that mean different things.
+
+'Machine' language - very sophisticated and exact.
+Every task has a specific goal. 
+
+Problem: using human language formulate our task 
+in the machine language.
+
+Prompt - solves the problem.
+
+Notes for questions - 
+why can we not make our human languge exactly exact. 
+
+Science that researches promts is called - 
+prompt engeneering
+good promts - prompt pattern.
+
+Different parts of patterns:
+each part has its own function.
+
+Collection of patterns:
+RTF - Role task format 
+Role - description of the position that Ai 
+has to work from.
+
