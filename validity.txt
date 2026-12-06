@@ -1,0 +1,65 @@
+Validating results given by AI 
+
+LLM (Large Language Model) - models (AI programs)
+whose task is to form natural language
+
+Terning Test
+A person messages in two chats.
+One is a real person, one is an AI.
+THe person does not know who is who.
+AI does the test - succes is when the 
+person cannot certainly garantee who 
+is who. 
+
+The main problem - reliability. To the tasks of LLM
+does not require data verificstion for correctness,
+only formation of phrases and sentences according to language rules.
+If the model knowledge base lacks data, then it is selected
+closest syntactically correct options.
+
+AI Hallucinations - when LLM generates an answer 
+that does not colorate to real facts, however shows like 
+the correct truth/answer.
+
+The signs of AI hallucinations -
+-  made up facts: 
+wrong biographies of people, credits to historic figures of evenets
+that they were not part of.
+
+- made up sources : give outs of non-exsitant links, literature sources,
+magazines, newspapers, etc.
+
+Confident errors - 
+
+- the use of confident tone and langague for formulation
+of unchecked data.
+ -----------------
+
+Reasons for hallucinations :
+ - the nature of the AI model : Words or (tokens) are based in speicifc
+ coordinates (vectorisation). In order to complete a task the model
+ chooses from the closest coordinates of options in a random way.
+
+ - Compression (transformation) of data. Instead of words the 
+ model uses vectors, coordinates of which are calculated from the 
+ processing of real texts. But the texts themselves are not 
+ remebered, only serve as a source for more accurate 
+ calculation of mathematical coefficients.
+
+ - sycophany - with a goal of the max happiness for the requiest 
+ of the usuer AI can agree with false facts.
+
+ - knowledge cutoof - 
+ AI learns from a data set from the past. It does not know about 
+ what happened after a certaine date - after it has finished it's 
+ learning.
+
+ Validation - 
+
+ self - diagnosis ----> prompt to check another 
+ prompt for certain criterias eg. facts sources etc.
+
+ links/sources - prompt with a task to find some sources, 
+ that validate the given facts/data
+
+ clarification - task to prove given data with another way

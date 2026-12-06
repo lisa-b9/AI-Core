@@ -40,3 +40,28 @@ Product thinking - мислення розробника, що керуютьс�
 кінцевого результату           |  яка дозволяє користувачу
                                | дізнатись про суму обміну
                                | наявних грошей
+
+4.Product requierments - what is the system supposed to do. which
+tasks are meant for programmers (Do not mix with 
+a practical task which are practical tasks, here it is description
+of actions withe the system and the user - User stories)
+
+5.UI/UX Design 
+UI: Interactions of user with the system - 
+buttons, arrows, swipes, etc.
+
+UX: USer eXperience - yhe comfort and usability 
+
+6. Development of the project - MVP 
+Minimall Visable Product
+
+7. QA Testing
+Quality Assurence -Quality is conformity to established indicators.
+
+8.Deploy,Launch - transfer to the client
+
+9.Feedback and Analysis
+
+10.Scaling - exploration of new possibilities (essence - 
+repetition of the lifecycle from step 1 of 'workflow')
+

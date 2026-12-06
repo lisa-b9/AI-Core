@@ -62,6 +62,17 @@ Action - description of whos prespective it is from
 
 Goal - expected results
 'increase performance outcome from 6 to 7.5'
+
+Example : (norms of text)
+
+Create labels for site buttons that are responsible
+for reiviewing the menu, forming an order 
+and calling the waiter.
+Goal is to - align the lengths of the labels on UI elements to form
+buttons the same size 
+
+
+
 ------------------
 BAB - Begining - After - Bridge
 Begining - describing the current state of the problem
