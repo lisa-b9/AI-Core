@@ -29,3 +29,18 @@ Task: create a page for for showing exchange rates of currency.
 value of money
 - necessary to calculate the value in the opposite currency
 - at the inital stage use conversion rate - 1 euro = 49.1597
+---------------------------------
+results in - index1
+starting to check the way it works.
+easiest checks - abilaty/inability to input data that does not correspond
+the format.
+-sum witha + or a -
+- cannot enter , the only + or -
+
+
+Remeber: one prompt --> one task
+
+Result of investigation:
+the ability to input nonnumbers.
+Recreate the full HTML code but so that you can only input "." as the 
+only non-number symbol.
