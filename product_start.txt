@@ -40,7 +40,21 @@ the format.
 
 Remeber: one prompt --> one task
 
+prompt 2
+
 Result of investigation:
 the ability to input nonnumbers.
 Recreate the full HTML code but so that you can only input "." as the 
 only non-number symbol.
+
+result in index_2:
+the only non-numerical that can be inputed is "."
+------------> index_2.html
+
+
+prompt 3.
+Result - you can enter unlimited amount of numbers after "."
+Task - you need to change the code in order to be able to insert only up to 
+two numbers after ".". Change the code to achive this. The format needs
+to be the same HTML code.
+-------> index_3.html
