@@ -58,3 +58,16 @@ Task - you need to change the code in order to be able to insert only up to
 two numbers after ".". Change the code to achive this. The format needs
 to be the same HTML code.
 -------> index_3.html
+
+
+prompt 4.
+Result -> you can start value with a "." eg ".9 = 0.9" you can also 
+enter only one number after the "."
+Task -> if the user enters a "." at the begining automatically 
+you need to put a "0" infront of the "." eg " .9 ----> 0,9".
+If the user writes only one number after "." automatically put a "0"
+at the end eg " 12.2 ---> 12.20". Change the4 exsiting code with these 
+adjustements. You need to send the answer in full HTML code after you 
+adjusted the previous with these changes.
+
+------> index_4.html
