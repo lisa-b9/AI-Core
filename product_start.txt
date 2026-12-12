@@ -11,7 +11,8 @@
 
 
 -----------
-First Promt:
+First Promt: adjusting assistent (AI)
+
 Role: you are - proffesional web developer on HTML, JS and CSS
 
 Format: Provide the answer in form of full HTML code that
