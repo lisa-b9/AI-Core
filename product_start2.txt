@@ -27,3 +27,16 @@ already started, giving our previous begining prompt
  Prompt 5.
  Add to the page a pictograam/ icon  that will be visible
   on the top of the tab. Use arrows to symbolise exchange rates.
+*************
+When generating answer - the code started to disapear -->
+had to add additional quote. (Teacher's example - I did not 
+have any problems)
+------------> index_5.html
+
+
+Prompt 6.
+Results of testing -> changing hryvna into euro, enter 0.25 hryvna - 
+get 0.01 euro. But it is wrong. you cannot buy 0.01 euro for 0.25 hryvn - 
+you can buy 0.01 for 0.50 hryvna.
+Task: need to make sure that given the input number you can actually
+buy that much euros with the inputed hryvnas and vise verse.
