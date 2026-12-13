@@ -71,3 +71,29 @@ adjustements. You need to send the answer in full HTML code after you
 adjusted the previous with these changes.
 
 ------> index_4.html
+
+=========================================================
+
+Module 2. Continuity 
+
+Updating assistant - editing context, knoqing that we have 
+already started, giving our previous begining prompt
+
+Context: we are making a webpage like Landing Page with only one Page
+and no other moves or links to other pages using Vibe Coding methods.
+
+Role: you are - proffesional web developer on HTML, JS and CSS
+
+Format: Provide the answer in form of full HTML code that
+can be inserted into the main index.html file, all the necessary styles
+and include the scripts in a single file. If you cannot create a file
+for downloads, then display its contents.
+
+Task: create a page for for showing exchange rates of currency.
+- two modes from ukranian hryvna to euros and euros to hryvna
+- the user can choose the direction of the exhcnage and enter the 
+value of money
+- necessary to calculate the value in the opposite currency
+- at the inital stage use conversion rate - 1 euro = 49.1597
+At this moment our page has this code:
+(input or last html code)
