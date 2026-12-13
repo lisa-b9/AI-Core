@@ -18,3 +18,12 @@ already started, giving our previous begining prompt
 - необхідно розрахувати суму в іншій валюті
 - на початковому етапі використай постійний курс 1 євро = 49.1597 грн
 На поточний момент ми зупинились на наступній версії коду
+
+--------------expected reply ----------------
+Чудово! 😊 Я отримав твою поточну версію index.html
+ і переглянув увесь код.
+ -----------------------------------------------
+
+ Prompt 5.
+ Add to the page a pictograam/ icon  that will be visible
+  on the top of the tab. Use arrows to symbolise exchange rates.
