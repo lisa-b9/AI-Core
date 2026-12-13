@@ -40,3 +40,12 @@ get 0.01 euro. But it is wrong. you cannot buy 0.01 euro for 0.25 hryvn -
 you can buy 0.01 for 0.50 hryvna.
 Task: need to make sure that given the input number you can actually
 buy that much euros with the inputed hryvnas and vise verse.
+------------> index_6.html
+
+
+Propmt 7.
+opposite problem : when typing 1.47 hryvnas we get 0.02 euros,
+but 0.02 euros cost around 0.99 hryvnas.
+Task: add another field where there will be "the rest (or spare change)"
+ of hryvnas, that is left after the conversion.
+ --------------> index_7.html
