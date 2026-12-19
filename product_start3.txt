@@ -1,3 +1,27 @@
 Module 3 - finalising
 The exhange algorythm is working!
- 
+
+Prompt 8.
+Blocks you recieve and converted amount blocks are on top of each other.
+make them next to each other instead. 
+
+----------------------
+Prompt 9.
+---> index_8.html 
+
+а тепер не працює решта. 
+зроби новий повний код де було все як ранише з рештою алгоритмом 
+та пребери блоки you recieve та converted amount и зроби один блок
+ иому що це одно та теж саме поле. 
+ Зроби один блок з тим чим ми вписали а другий що получили друг з другом.
+
+ Prompt 10. 
+ ------> index_9.html result 
+
+ the решта is still wrong! you are saying i can buy 0.02 euro for 0.98 but i cannit that is not right with our exahncge rate!
+ and you are saying that when i pay 0.97 hryvna i get 0.01 euro and 0.48 hryvna back but that 
+ is not possible. redo the code so that our решта works like before - 
+
+ Prompt 11. 
+ Приховай блок решта якщо решти неемає і вона дорівнюває 0.00 грн.
+ Відображай лише тоді, коли решта не дорівнюває нулеві.

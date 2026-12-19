@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Exchange | UAH & EUR</title>
+
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M14 22h34l-8-8m8 8-8 8M50 42H16l8 8m-8-8 8-8' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e3a5f);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #ffffff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: #ffffff;
+            color: #1e293b;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .rate {
+            background: #eff6ff;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .rate h3 {
+            color: #2563eb;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .rate p {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .exchange-container {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            width: 100%;
+        }
+
+        .exchange-box {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .exchange-box label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+            color: #475569;
+        }
+
+        .input-group {
+            display: flex;
+            width: 100%;
+            min-width: 0;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+
+        .input-group:focus-within {
+            border-color: #2563eb;
+        }
+
+        .input-group input {
+            width: 100%;
+            min-width: 0;
+            padding: 15px 10px;
+            border: none;
+            outline: none;
+            font-size: 19px;
+        }
+
+        .currency {
+            background: #f1f5f9;
+            padding: 15px 8px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            min-width: 55px;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .swap-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .swap-button {
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .swap-button:hover {
+            background: #1d4ed8;
+            transform: rotate(180deg);
+        }
+
+        .remaining-box {
+            background: #fff7ed;
+            border: 2px solid #fed7aa;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .remaining-box p {
+            color: #9a3412;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .remaining-box h2 {
+            color: #c2410c;
+            font-size: 26px;
+            overflow-wrap: anywhere;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 16px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .exchange-container {
+                gap: 8px;
+            }
+
+            .exchange-box label {
+                font-size: 13px;
+            }
+
+            .input-group input {
+                font-size: 16px;
+                padding: 13px 6px;
+            }
+
+            .currency {
+                min-width: 45px;
+                padding: 10px 4px;
+                font-size: 12px;
+            }
+
+            .remaining-box h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>💱 Currency Exchange</h1>
+            <p>Convert your money quickly and easily</p>
+        </div>
+
+        <div class="rate">
+            <h3>Current Exchange Rate</h3>
+            <p>1 EUR = 49.1597 UAH</p>
+        </div>
+
+        <div class="exchange-container">
+
+            <div class="exchange-box">
+                <label for="amount">You send</label>
+
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="amount"
+                        placeholder="Enter amount"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        value="100"
+                    >
+
+                    <div class="currency" id="fromCurrency">
+                        UAH
+                    </div>
+                </div>
+            </div>
+
+            <div class="exchange-box">
+                <label for="result">You receive</label>
+
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="result"
+                        value="2.03"
+                        readonly
+                        aria-live="polite"
+                    >
+
+                    <div class="currency" id="toCurrency">
+                        EUR
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="swap-container">
+            <button
+                class="swap-button"
+                onclick="swapCurrencies()"
+                title="Switch exchange direction"
+                aria-label="Switch exchange direction"
+            >
+                ⇅
+            </button>
+        </div>
+
+        <div class="remaining-box" id="remainingBox">
+            <p>Hryvnias Remaining</p>
+            <h2 id="remainingResult">0.00 UAH</h2>
+        </div>
+
+        <div class="footer">
+            <p>Exchange rate is provided for demonstration purposes.</p>
+            <p>© 2026 Currency Exchange</p>
+        </div>
+
+    </div>
+
+    <script>
+
+        // ==================================
+        // EXCHANGE RATE
+        // 1 EUR = 49.1597 UAH
+        // ==================================
+
+        const RATE_NUMERATOR = 491597n;
+        const RATE_DENOMINATOR = 10000n;
+
+        let isUahToEur = true;
+
+        // HTML elements
+
+        const amountInput = document.getElementById("amount");
+        const resultInput = document.getElementById("result");
+        const remainingResult = document.getElementById("remainingResult");
+        const remainingBox = document.getElementById("remainingBox");
+        const fromCurrency = document.getElementById("fromCurrency");
+        const toCurrency = document.getElementById("toCurrency");
+
+
+        // ==================================
+        // MONEY CALCULATION FUNCTIONS
+        // ==================================
+
+        function parseAmountToCents(value) {
+
+            const parts = value.split(".");
+
+            const wholePart = parts[0] || "0";
+
+            const decimalPart = (parts[1] || "00")
+                .padEnd(2, "0")
+                .substring(0, 2);
+
+            return BigInt(wholePart) * 100n +
+                   BigInt(decimalPart);
+        }
+
+
+        function formatCents(cents) {
+
+            const wholePart = cents / 100n;
+
+            const decimalPart = (cents % 100n)
+                .toString()
+                .padStart(2, "0");
+
+            return wholePart.toString() + "." + decimalPart;
+        }
+
+
+        // ==================================
+        // INPUT VALIDATION
+        // ==================================
+
+        amountInput.addEventListener("input", function () {
+
+            let value = this.value;
+
+            value = value.replace(/[^0-9.]/g, "");
+
+            const firstDot = value.indexOf(".");
+
+            if (firstDot !== -1) {
+
+                value =
+                    value.substring(0, firstDot + 1) +
+                    value.substring(firstDot + 1).replace(/\./g, "");
+
+            }
+
+            if (value.startsWith(".")) {
+                value = "0" + value;
+            }
+
+            if (value.includes(".")) {
+
+                const decimalParts = value.split(".");
+
+                decimalParts[1] =
+                    decimalParts[1].substring(0, 2);
+
+                value = decimalParts[0] + "." + decimalParts[1];
+
+            }
+
+            this.value = value;
+
+            convertCurrency();
+
+        });
+
+
+        amountInput.addEventListener("blur", function () {
+
+            let value = this.value;
+
+            if (value === "") {
+                convertCurrency();
+                return;
+            }
+
+            if (value.includes(".")) {
+
+                const decimalParts = value.split(".");
+
+                if (decimalParts[1].length === 0) {
+                    decimalParts[1] = "00";
+                } else if (decimalParts[1].length === 1) {
+                    decimalParts[1] += "0";
+                }
+
+                value = decimalParts[0] + "." + decimalParts[1];
+
+            }
+
+            this.value = value;
+
+            convertCurrency();
+
+        });
+
+
+        // ==================================
+        // MAIN CURRENCY CONVERSION
+        // ==================================
+
+        function convertCurrency() {
+
+            if (amountInput.value === "") {
+
+                resultInput.value = "0.00";
+                remainingResult.textContent = "0.00 UAH";
+
+                remainingBox.style.display =
+                    isUahToEur ? "block" : "none";
+
+                return;
+
+            }
+
+            const amountCents =
+                parseAmountToCents(amountInput.value);
+
+            let convertedCents;
+
+
+            if (isUahToEur) {
+
+                // ==================================
+                // UAH TO EUR
+                // ==================================
+
+                // STEP 1:
+                // Calculate the maximum affordable euro cents.
+                // Always round DOWN.
+
+                convertedCents =
+                    (amountCents * RATE_DENOMINATOR) /
+                    RATE_NUMERATOR;
+
+
+                // STEP 2:
+                // Calculate the exact remaining amount.
+                //
+                // The difference is represented in scaled
+                // units, where 10000 units = 1 kopeck.
+
+                const difference =
+                    amountCents * RATE_DENOMINATOR -
+                    convertedCents * RATE_NUMERATOR;
+
+
+                // STEP 3:
+                // Convert the difference into kopecks.
+                //
+                // IMPORTANT:
+                // Truncate instead of rounding.
+                // This means 0.488403 becomes 0.48.
+
+                const spareCents =
+                    difference / RATE_DENOMINATOR;
+
+
+                // STEP 4:
+                // Display the remaining hryvnias.
+
+                remainingResult.textContent =
+                    formatCents(spareCents) + " UAH";
+
+                remainingBox.style.display = "block";
+
+
+            } else {
+
+                // ==================================
+                // EUR TO UAH
+                // ==================================
+
+                // Convert euros to hryvnias.
+                // Round DOWN to the nearest kopeck.
+
+                convertedCents =
+                    (amountCents * RATE_NUMERATOR) /
+                    RATE_DENOMINATOR;
+
+                remainingBox.style.display = "none";
+
+            }
+
+
+            // ==================================
+            // DISPLAY RESULT
+            // ==================================
+
+            resultInput.value = formatCents(convertedCents);
+
+        }
+
+
+        // ==================================
+        // SWITCH EXCHANGE DIRECTION
+        // ==================================
+
+        function swapCurrencies() {
+
+            isUahToEur = !isUahToEur;
+
+            if (isUahToEur) {
+
+                fromCurrency.textContent = "UAH";
+                toCurrency.textContent = "EUR";
+
+            } else {
+
+                fromCurrency.textContent = "EUR";
+                toCurrency.textContent = "UAH";
+
+            }
+
+            convertCurrency();
+
+        }
+
+
+        // ==================================
+        // INITIAL CONVERSION
+        // ==================================
+
+        convertCurrency();
+
+    </script>
+
+</body>
+</html>
