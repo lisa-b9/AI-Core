@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обмін валют | UAH & EUR</title>
+
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315803d'/%3E%3Cpath d='M14 22h34l-8-8m8 8-8 8M50 42H16l8 8m-8-8 8-8' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #064e3b, #065f46, #047857);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #ffffff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            background: #ffffff;
+            color: #14532d;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 45px rgba(6, 78, 59, 0.35);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+            order: 1;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: #064e3b;
+        }
+
+        .header p {
+            color: #4b6358;
+            font-size: 14px;
+        }
+
+        .rate {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            margin-bottom: 24px;
+            order: 2;
+        }
+
+        .rate h3 {
+            color: #047857;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .rate p {
+            font-size: 20px;
+            font-weight: bold;
+            color: #064e3b;
+        }
+
+        .exchange-container {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+            width: 100%;
+            order: 3;
+        }
+
+        .exchange-box {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .exchange-box label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #166534;
+        }
+
+        .input-group {
+            display: flex;
+            width: 100%;
+            min-width: 0;
+            border: 2px solid #d1fae5;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.25s, box-shadow 0.25s;
+            background: #ffffff;
+        }
+
+        .input-group:focus-within {
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
+        }
+
+        .input-group.readonly {
+            background: #f0fdf4;
+        }
+
+        .input-group input {
+            width: 100%;
+            min-width: 0;
+            padding: 14px 10px;
+            border: none;
+            outline: none;
+            font-size: 18px;
+            font-weight: 500;
+            color: #064e3b;
+            background: transparent;
+        }
+
+        .currency {
+            background: #d1fae5;
+            padding: 14px 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            min-width: 54px;
+            justify-content: center;
+            font-size: 13px;
+            color: #065f46;
+            border-left: 1px solid #a7f3d0;
+        }
+
+        .swap-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-bottom: 4px;
+        }
+
+        .swap-button {
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 50%;
+            background: #15803d;
+            color: #ffffff;
+            font-size: 20px;
+            cursor: pointer;
+            transition: background 0.25s, transform 0.3s, box-shadow 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(21, 128, 61, 0.3);
+        }
+
+        .swap-button:hover {
+            background: #166534;
+            transform: rotate(180deg);
+            box-shadow: 0 6px 16px rgba(21, 128, 61, 0.4);
+        }
+
+        .swap-button:active {
+            background: #14532d;
+        }
+
+        /* Кнопки швидкого вибору сум */
+        .quick-amounts {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+            order: 4;
+        }
+
+        .quick-btn {
+            flex: 1;
+            min-width: 68px;
+            padding: 10px 8px;
+            border: 1.5px solid #a7f3d0;
+            border-radius: 10px;
+            background: #ecfdf5;
+            color: #065f46;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+        }
+
+        .quick-btn:hover {
+            background: #d1fae5;
+            border-color: #34d399;
+        }
+
+        .quick-btn:active {
+            transform: scale(0.97);
+        }
+
+        .quick-btn.active {
+            background: #15803d;
+            border-color: #15803d;
+            color: #ffffff;
+        }
+
+        /* Обгортка для плавної зміни ширини без зсуву сусідніх елементів */
+        .remaining-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 22px;
+            order: 5;
+        }
+
+        .remaining-box {
+            width: 100%;
+            max-width: 450px;
+            background: #f0fdf4;
+            border: 2px solid #86efac;
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            overflow: hidden;
+            white-space: nowrap;
+            opacity: 1;
+            transition:
+                max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                padding-right 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                border-width 0.25s ease,
+                opacity 0.25s ease;
+        }
+
+        .remaining-box.is-hidden {
+            max-width: 0;
+            padding-left: 0;
+            padding-right: 0;
+            border-width: 0;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .remaining-box p {
+            color: #166534;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .remaining-box h2 {
+            color: #14532d;
+            font-size: 26px;
+            overflow-wrap: anywhere;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            color: #6b7f75;
+            font-size: 12px;
+            line-height: 1.5;
+            order: 6;
+        }
+
+        @media (max-width: 540px) {
+            body {
+                align-items: flex-start;
+                padding: 12px;
+            }
+
+            .container {
+                padding: 18px 16px;
+                border-radius: 16px;
+            }
+
+            /* Основні функції — на перший екран */
+            .exchange-container {
+                order: 1;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .quick-amounts {
+                order: 2;
+                margin-top: 12px;
+            }
+
+            .remaining-wrapper {
+                order: 3;
+                margin-top: 14px;
+            }
+
+            /* Другорядні елементи — вниз */
+            .rate {
+                order: 4;
+                margin-top: 18px;
+                margin-bottom: 14px;
+                padding: 10px 12px;
+            }
+
+            .rate p {
+                font-size: 17px;
+            }
+
+            .header {
+                order: 5;
+                margin-bottom: 12px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+                margin-bottom: 4px;
+            }
+
+            .footer {
+                order: 6;
+                margin-top: 8px;
+            }
+
+            .swap-container {
+                padding-bottom: 0;
+                margin: -2px 0;
+            }
+
+            .swap-button {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+                transform: rotate(90deg);
+            }
+
+            .swap-button:hover {
+                transform: rotate(270deg);
+            }
+
+            .input-group input {
+                padding: 12px 10px;
+                font-size: 17px;
+            }
+
+            .currency {
+                padding: 12px 8px;
+            }
+
+            .remaining-box {
+                padding: 14px;
+            }
+
+            .remaining-box h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>💱 Обмін валют</h1>
+            <p>Швидкий та точний розрахунок обміну UAH ↔ EUR</p>
+        </div>
+
+        <div class="rate">
+            <h3>Фіксований обмінний курс</h3>
+            <p>1 EUR = 49.1597 UAH</p>
+        </div>
+
+        <div class="exchange-container">
+
+            <div class="exchange-box">
+                <label for="amount">Ви віддаєте</label>
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="amount"
+                        placeholder="0.00"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        value="100"
+                    >
+                    <div class="currency" id="fromCurrency">UAH</div>
+                </div>
+            </div>
+
+            <div class="swap-container">
+                <button
+                    class="swap-button"
+                    type="button"
+                    onclick="swapCurrencies()"
+                    title="Змінити напрям обміну"
+                    aria-label="Змінити напрям обміну"
+                >
+                    ⇄
+                </button>
+            </div>
+
+            <div class="exchange-box">
+                <label for="result">Ви отримуєте</label>
+                <div class="input-group readonly">
+                    <input
+                        type="text"
+                        id="result"
+                        value="2.03"
+                        readonly
+                        aria-live="polite"
+                    >
+                    <div class="currency" id="toCurrency">EUR</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="quick-amounts" aria-label="Швидкий вибір суми">
+            <button type="button" class="quick-btn" data-amount="100">100</button>
+            <button type="button" class="quick-btn" data-amount="250">250</button>
+            <button type="button" class="quick-btn" data-amount="500">500</button>
+            <button type="button" class="quick-btn" data-amount="1000">1000</button>
+        </div>
+
+        <div class="remaining-wrapper">
+            <div class="remaining-box is-hidden" id="remainingBox" aria-hidden="true">
+                <p id="remainingLabel">Решта у початковій валюті</p>
+                <h2 id="remainingResult">0.00 UAH</h2>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Розрахунок виконується з точним округленням до копійок/центів.</p>
+            <p>© 2026 Обмін валют</p>
+        </div>
+
+    </div>
+
+    <script>
+        // ==================================
+        // ФІКСОВАНИЙ КУРС: 1 EUR = 49.1597 UAH
+        // ==================================
+        const RATE_NUMERATOR = 491597n;
+        const RATE_DENOMINATOR = 10000n;
+
+        let isUahToEur = true;
+
+        // Елементи інтерфейсу
+        const amountInput = document.getElementById("amount");
+        const resultInput = document.getElementById("result");
+        const remainingBox = document.getElementById("remainingBox");
+        const remainingLabel = document.getElementById("remainingLabel");
+        const remainingResult = document.getElementById("remainingResult");
+        const fromCurrency = document.getElementById("fromCurrency");
+        const toCurrency = document.getElementById("toCurrency");
+        const quickButtons = document.querySelectorAll(".quick-btn");
+
+        // ==================================
+        // ФУНКЦІЇ ТОЧНОГО РОЗРАХУНКУ (BigInt)
+        // ==================================
+        function parseAmountToCents(value) {
+            const parts = value.split(".");
+            const wholePart = parts[0] || "0";
+            const decimalPart = (parts[1] || "00")
+                .padEnd(2, "0")
+                .substring(0, 2);
+
+            return BigInt(wholePart) * 100n + BigInt(decimalPart);
+        }
+
+        function formatCents(cents) {
+            const wholePart = cents / 100n;
+            const decimalPart = (cents % 100n)
+                .toString()
+                .padStart(2, "0");
+
+            return wholePart.toString() + "." + decimalPart;
+        }
+
+        function setRemainingVisible(visible) {
+            remainingBox.classList.toggle("is-hidden", !visible);
+            remainingBox.setAttribute("aria-hidden", String(!visible));
+        }
+
+        function updateActiveQuickButton() {
+            const currentValue = amountInput.value;
+            quickButtons.forEach(function (btn) {
+                const isMatch =
+                    currentValue !== "" &&
+                    parseAmountToCents(currentValue) === parseAmountToCents(btn.dataset.amount);
+                btn.classList.toggle("active", isMatch);
+            });
+        }
+
+        // ==================================
+        // КНОПКИ ШВИДКОГО ВИБОРУ СУМ
+        // ==================================
+        quickButtons.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                amountInput.value = this.dataset.amount;
+                convertCurrency();
+            });
+        });
+
+        // ==================================
+        // ВАЛІДАЦІЯ ВВОДУ
+        // ==================================
+        amountInput.addEventListener("input", function () {
+            let value = this.value.replace(/,/g, ".");
+            value = value.replace(/[^0-9.]/g, "");
+
+            const firstDot = value.indexOf(".");
+            if (firstDot !== -1) {
+                value =
+                    value.substring(0, firstDot + 1) +
+                    value.substring(firstDot + 1).replace(/\./g, "");
+            }
+
+            if (value.startsWith(".")) {
+                value = "0" + value;
+            }
+
+            if (value.includes(".")) {
+                const decimalParts = value.split(".");
+                decimalParts[1] = decimalParts[1].substring(0, 2);
+                value = decimalParts[0] + "." + decimalParts[1];
+            }
+
+            this.value = value;
+            convertCurrency();
+        });
+
+        amountInput.addEventListener("blur", function () {
+            let value = this.value;
+            if (value === "") {
+                convertCurrency();
+                return;
+            }
+
+            if (value.includes(".")) {
+                const decimalParts = value.split(".");
+                if (decimalParts[1].length === 0) {
+                    decimalParts[1] = "00";
+                } else if (decimalParts[1].length === 1) {
+                    decimalParts[1] += "0";
+                }
+                value = decimalParts[0] + "." + decimalParts[1];
+            }
+
+            this.value = value;
+            convertCurrency();
+        });
+
+        // ==================================
+        // ОСНОВНА ЛОГІКА ОБМІНУ
+        // ==================================
+        function convertCurrency() {
+            updateActiveQuickButton();
+
+            if (amountInput.value === "") {
+                resultInput.value = "0.00";
+                setRemainingVisible(false);
+                return;
+            }
+
+            const amountCents = parseAmountToCents(amountInput.value);
+            let convertedCents;
+            let spareCents;
+
+            if (isUahToEur) {
+                convertedCents = (amountCents * RATE_DENOMINATOR) / RATE_NUMERATOR;
+
+                const difference =
+                    amountCents * RATE_DENOMINATOR -
+                    convertedCents * RATE_NUMERATOR;
+                spareCents = difference / RATE_DENOMINATOR;
+
+                if (spareCents > 0n) {
+                    remainingLabel.textContent = "Решта у гривнях";
+                    remainingResult.textContent = formatCents(spareCents) + " UAH";
+                    setRemainingVisible(true);
+                } else {
+                    setRemainingVisible(false);
+                }
+            } else {
+                convertedCents = (amountCents * RATE_NUMERATOR) / RATE_DENOMINATOR;
+
+                const difference =
+                    amountCents * RATE_NUMERATOR -
+                    convertedCents * RATE_DENOMINATOR;
+                spareCents = difference / RATE_NUMERATOR;
+
+                if (spareCents > 0n) {
+                    remainingLabel.textContent = "Решта у євро";
+                    remainingResult.textContent = formatCents(spareCents) + " EUR";
+                    setRemainingVisible(true);
+                } else {
+                    setRemainingVisible(false);
+                }
+            }
+
+            resultInput.value = formatCents(convertedCents);
+        }
+
+        // ==================================
+        // ЗМІНА НАПРЯМУ ОБМІНУ
+        // ==================================
+        function swapCurrencies() {
+            isUahToEur = !isUahToEur;
+
+            if (isUahToEur) {
+                fromCurrency.textContent = "UAH";
+                toCurrency.textContent = "EUR";
+            } else {
+                fromCurrency.textContent = "EUR";
+                toCurrency.textContent = "UAH";
+            }
+
+            convertCurrency();
+        }
+
+        // Початковий розрахунок
+        convertCurrency();
+    </script>
+
+</body>
+</html>
