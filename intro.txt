@@ -65,3 +65,6 @@ Quality Assurence -Quality is conformity to established indicators.
 10.Scaling - exploration of new possibilities (essence - 
 repetition of the lifecycle from step 1 of 'workflow')
 
+Семантичне ядро продукциї - знання
+мова - синтаксчни правила як передати зміст.
+задача мови передати семантичний сенс.
